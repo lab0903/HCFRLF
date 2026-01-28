@@ -1,0 +1,41 @@
+{
+    "x_word_dict": {
+        "[PAD]": 0,
+        "[UNK]": 1,
+        "[SOS]": 2,
+        "ER_Registration": 3,
+        "ER_Triage": 4,
+        "ER_Sepsis_Triage": 5,
+        "LacticAcid": 6,
+        "Leucocytes": 7,
+        "CRP": 8,
+        "IV_Liquid": 9,
+        "IV_Antibiotics": 10,
+        "Admission_NC": 11,
+        "Release_A": 12,
+        "Return_ER": 13,
+        "Admission_IC": 14,
+        "Release_B": 15,
+        "Release_C": 16,
+        "Release_D": 17,
+        "Release_E": 18
+    },
+    "y_word_dict": {
+        "ER_Registration": 0,
+        "ER_Triage": 1,
+        "ER_Sepsis_Triage": 2,
+        "LacticAcid": 3,
+        "Leucocytes": 4,
+        "CRP": 5,
+        "IV_Liquid": 6,
+        "IV_Antibiotics": 7,
+        "Admission_NC": 8,
+        "Release_A": 9,
+        "Return_ER": 10,
+        "Admission_IC": 11,
+        "Release_B": 12,
+        "Release_C": 13,
+        "Release_D": 14,
+        "Release_E": 15
+    }
+}

@@ -1,0 +1,120 @@
+global:
+  device: "auto"        # 或 "cuda/mps"
+  num_workers: 6
+  num_workers_marking: 4  # 新增：过程模型标识计算的并行worker数（0=串行，None=自动）
+  seed: 42
+  log_dir: "logs"
+
+  # === 模型维度全局控制 ===
+  d_model: 128   # 过程模型编码 / 一些通用维度
+  d_seq: 128     # 序列编码维度
+  d_rel: 128     # 关系视图维度
+  d_common: 128  # 对齐后的公共空间维度
+
+datasets:
+  SEPSIS:
+    enabled: true
+    batch_size: 64
+    num_epochs: 100  # 可以设置较大的值，让早停来控制
+    learning_rate: 1.0e-3
+    weight_decay: 1.0e-5
+
+
+    # === 早停策略配置 ===
+    early_stopping: true
+    #有问题，无法控制程序中早停步数
+    early_stopping_patience: 10  # 5个epoch不提升就停止
+    early_stopping_min_delta: 0.0001  # 最小提升阈值
+
+    # === 学习率调度器配置 ===
+    lr_scheduler_type: "cosine"  # 可选: "none", "cosine", "step", "plateau"
+    lr_scheduler_params:
+      T_max: 100  # 余弦退火的周期（通常等于num_epochs）
+      eta_min: 1.0e-6  # 最小学习率
+
+    # === 序列 Transformer 相关超参 ===
+    n_layers: 2                # Transformer / DistanceAttention 层数
+    n_heads: 4                 # 多头注意力头数
+    ff_dim: 128               # 前馈层维度（一般 4*d_seq）
+    dropout: 0.1               # 编码层和 MLP 的 dropout
+    hidden_dim: 64             # 分类头中间层维度
+    enabled: false
+    batch_size: 64
+    num_epochs: 100  # 可以设置较大的值，让早停来控制
+    learning_rate: 1.0e-3
+    weight_decay: 1.0e-5
+
+
+    # === 早停策略配置 ===
+    early_stopping: true
+    #有问题，无法控制程序中早停步数
+    early_stopping_patience: 20  # 5个epoch不提升就停止
+    early_stopping_min_delta: 0.0001  # 最小提升阈值
+
+    # === 学习率调度器配置 ===
+    lr_scheduler_type: "cosine"  # 可选: "none", "cosine", "step", "plateau"
+    lr_scheduler_params:
+      T_max: 100  # 余弦退火的周期（通常等于num_epochs）
+      eta_min: 1.0e-6  # 最小学习率
+
+    # === 序列 Transformer 相关超参 ===
+    #use_distance_attn: false   # 是否使用距离感知注意力
+    n_layers: 2                # Transformer / DistanceAttention 层数
+    n_heads: 4                 # 多头注意力头数
+    ff_dim: 128               # 前馈层维度（一般 4*d_seq）
+    dropout: 0.1               # 编码层和 MLP 的 dropout
+    hidden_dim: 64             # 分类头中间层维度
+
+  BPI_Challenge_2020_R:
+    enabled: true
+    batch_size: 64
+    num_epochs: 100  # 可以设置较大的值，让早停来控制
+    learning_rate: 1.0e-3
+    weight_decay: 1.0e-5
+
+
+    # === 早停策略配置 ===
+    early_stopping: true
+    #有问题，无法控制程序中早停步数
+    early_stopping_patience: 20  # 5个epoch不提升就停止
+    early_stopping_min_delta: 0.0001  # 最小提升阈值
+
+    # === 学习率调度器配置 ===
+    lr_scheduler_type: "cosine"  # 可选: "none", "cosine", "step", "plateau"
+    lr_scheduler_params:
+      T_max: 100  # 余弦退火的周期（通常等于num_epochs）
+      eta_min: 1.0e-6  # 最小学习率
+
+    # === 序列 Transformer 相关超参 ===
+    n_layers: 2                # Transformer / DistanceAttention 层数
+    n_heads: 4                 # 多头注意力头数
+    ff_dim: 128               # 前馈层维度（一般 4*d_seq）
+    dropout: 0.1               # 编码层和 MLP 的 dropout
+    hidden_dim: 64             # 分类头中间层维度
+
+
+  BPI_Challenge_2020_P:
+    enabled: true
+    batch_size: 64
+    num_epochs: 2  # 可以设置较大的值，让早停来控制
+    learning_rate: 1.0e-3
+    weight_decay: 1.0e-5
+
+
+    # === 早停策略配置 ===
+    early_stopping: true
+    early_stopping_patience: 20 
+    early_stopping_min_delta: 0.0001  # 最小提升阈值
+
+    # === 学习率调度器配置 ===
+    lr_scheduler_type: "cosine"  # 可选: "none", "cosine", "step", "plateau"
+    lr_scheduler_params:
+      T_max: 100  # 余弦退火的周期（通常等于num_epochs）
+      eta_min: 1.0e-6  # 最小学习率
+
+    # === 序列 Transformer 相关超参 ===
+    n_layers: 2                # Transformer / DistanceAttention 层数
+    n_heads: 4                 # 多头注意力头数
+    ff_dim: 128               # 前馈层维度（一般 4*d_seq）
+    dropout: 0.1               # 编码层和 MLP 的 dropout
+    hidden_dim: 64             # 分类头中间层维度
